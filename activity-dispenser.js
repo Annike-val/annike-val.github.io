@@ -19,6 +19,9 @@
     const announcement = root.querySelector("[data-announcement]");
     if (!unit || !pages || !notes.length) return;
 
+    const board = root.querySelector(".dispatch-board");
+    const slots = Array.from({ length: 4 }, () => board.appendChild(document.createElement("li")));
+    let nextSlot = 0;
     const last = notes.length - 1;
     let current = 0, gesture = null, turn = null, recoil = null, lastDrag = null;
     const animate = () => allowMotion() && !document.hidden && typeof notes[0].animate === "function";
@@ -88,10 +91,30 @@
       return { x: m.m41, y: m.m42, turn: Math.atan2(m.b,m.a)*180/Math.PI, scale: Math.hypot(m.a,m.b) };
     }
 
+    function postSheet(note) {
+      const slot = slots[nextSlot];
+      nextSlot = (nextSlot + 1) % slots.length;
+      const previous = slot.lastElementChild;
+      const sheet = document.createElement("div");
+      sheet.className = "pinned-sheet";
+      const stock = note.querySelector(".dispatch-stock").cloneNode(true);
+      stock.querySelector(".sheet-cue")?.remove();
+      sheet.append(stock);
+      if (previous) {
+        previous.setAttribute("aria-hidden", "true");
+        previous.inert = true;
+        slot.replaceChildren(previous);
+      }
+      slot.append(sheet);
+      board.classList.add("has-sheets");
+      return sheet;
+    }
+
     function go(index, { pose = null } = {}) {
       if (index < 0 || index > last || index === current || turn) return;
       const from = notes[current], to = notes[index];
       const start = pose || gesture?.pose || (recoil ? readPose(from) : neutral);
+      const origin = from.getBoundingClientRect();
       const movingFocus = from.contains(document.activeElement);
       releasePointer();
       endRecoil();
@@ -107,19 +130,21 @@
       setAvailable(from, false);
       announceCurrent();
       root.classList.add("is-turning");
+      const pinned = postSheet(from);
       if (!animate()) { finishTurn(); return; }
 
-      const stageHeight = unit.getBoundingClientRect().height;
-      const paperHeight = from.offsetHeight;
-      const rise = Math.max(paperHeight*.97, stageHeight*.49, Math.abs(start.y)+65);
-      const side = start.x ? Math.sign(start.x) : (Math.abs(index) % 2 ? -1 : 1);
-      const exit = { x: start.x + side*13, y: -rise, turn: start.turn + side*5.4, scale: .984 };
+      const target = pinned.parentElement.getBoundingClientRect();
+      const dx = origin.left + origin.width / 2 - target.left - target.width / 2;
+      const dy = origin.top + origin.height / 2 - target.top - pinned.offsetHeight / 2;
+      const scale = origin.width / pinned.offsetWidth;
+      const side = dx > 0 ? -1 : 1;
       try {
-        record.animations.push(from.animate([
-          { transform: transform(start), opacity: 1, easing: "cubic-bezier(.28,.63,.36,.97)" },
-          { transform: transform({...exit, y: start.y + (-rise-start.y)*.72}), opacity: .92, offset: .66, easing: "ease-out" },
-          { transform: transform(exit), opacity: 0 }
-        ], { duration: 370, fill: "both" }));
+        record.animations.push(pinned.animate([
+          { transform: transform({ x: dx, y: dy, scale, turn: start.turn }), easing: "ease-out" },
+          { transform: transform({ x: dx * .78, y: dy - 30, scale: scale * .94, turn: side * 5 }), offset: .24,
+            easing: "cubic-bezier(.3,.05,.22,1)" },
+          { transform: getComputedStyle(pinned).transform }
+        ], { duration: 620 }));
         // The bottom of the new sheet stays inside the slot until its top
         // emerges. A small overshoot lets it settle without a hard stop.
         record.animations.push(to.animate([

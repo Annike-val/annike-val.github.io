@@ -33,7 +33,6 @@
   let idleTime = 0;
   let lastTick = 0;
   let inView = false;
-  let hovered = false;
   let drag = null;
   let suppressClickUntil = 0;
   const count = cards.length;
@@ -48,11 +47,14 @@
       const angle = (index - position) * 2 * Math.PI / count;
       const side = Math.sin(angle);
       const depth = Math.cos(angle);
+      // Keep the foremost card in focus throughout its readable part of the orbit.
+      const distance = Math.max(0, (.78 - depth) / 1.78);
+      element.style.setProperty("--rack-distance", distance.toFixed(2));
       const x = railWidth * .375 * side;
       const y = railHeight * (78 + 37 * depth) / 150;
       const scale = .83 + .17 * depth;
       const yaw = side * -30;
-      const sway = canAnimate() ? 1.65 * Math.sin(idleTime / 1130 + index * 1.37) : 0;
+      const sway = canAnimate() ? 1.05 * Math.sin(idleTime / 1550 + index * 1.37) : 0;
       const tilt = side * 3.4 + sway;
       element.style.transform = 'translate(calc(-50% + ' + x + 'px),' + y + 'px) perspective(800px) rotateY(' + yaw + 'deg) rotateZ(' + tilt + 'deg) scale(' + scale + ')';
       element.style.zIndex = String(10 + Math.round((depth + 1) * 100));
@@ -63,7 +65,7 @@
     railWidth = stage.clientWidth;
     railHeight = hardware.getBoundingClientRect().height;
     const cardHeight = Math.max(...cards.map(card => card.element.offsetHeight));
-    stage.style.height = Math.ceil((railHeight * 115 / 150 + cardHeight) + 24) + "px";
+    stage.style.height = Math.ceil((railHeight * 115 / 150 + cardHeight) + 36) + "px";
     layout();
   }
 
@@ -89,7 +91,7 @@
 
   function syncIdle() {
     stopIdle();
-    if (!inView || document.hidden || !canAnimate() || hovered || drag || animation || rack.contains(document.activeElement)) return;
+    if (!inView || document.hidden || !canAnimate() || drag || animation || rack.querySelector(":focus-visible")) return;
     idleFrame = requestAnimationFrame(orbit);
   }
 
@@ -97,7 +99,7 @@
     const elapsed = lastTick ? Math.min(64, now - lastTick) : 0;
     lastTick = now;
     idleTime += elapsed;
-    position += elapsed / 9500;
+    position += elapsed / 18400;
     destination = Math.round(position);
     if (wrap(destination) !== active) describe(destination, false);
     layout();
@@ -216,12 +218,7 @@
   rack.dataset.enhanced = "";
   rack.setAttribute("aria-roledescription", "carousel");
   controls.hidden = false;
-  rack.addEventListener("pointerenter", event => {
-    hovered = event.pointerType === "mouse" || event.pointerType === "pen";
-    syncIdle();
-  });
-  rack.addEventListener("pointerleave", () => { hovered = false; syncIdle(); });
-  rack.addEventListener("focusin", stopIdle);
+  rack.addEventListener("focusin", syncIdle);
   rack.addEventListener("focusout", () => queueMicrotask(syncIdle));
   document.addEventListener("visibilitychange", syncIdle);
   function updateMotion() {

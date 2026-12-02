@@ -8,7 +8,9 @@
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  margin-bottom: 1rem;
+  margin-bottom: clamp(.8rem, 2.3vw, 1.7rem);
+  padding-block: .45rem .6rem;
+  border-bottom: 1px solid #69796777;
 }
 .paper-rack .rack-heading h2 { margin: 0; text-transform: none; font-family: var(--serif); font-weight: 400; }
 .paper-rack .rack-heading h2 em { font-style: italic; }
@@ -19,9 +21,10 @@
   height: 2.65rem;
   place-items: center;
   padding: 0;
-  border: 1px solid #526951;
-  border-radius: 0;
-  background: rgba(246, 250, 241, .3);
+  border: 1px solid #798778;
+  border-radius: 50%;
+  background: linear-gradient(140deg, #f4f5e98c, #bed1ba6b);
+  box-shadow: inset 0 1px #fff9;
 }
 .paper-rack .rack-controls svg { width: 1.05rem; height: 1.05rem; }
 .paper-rack .rack-controls path { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
@@ -33,71 +36,99 @@
 }
 .paper-rack .rack-hardware, .paper-rack .rack-clamp { display: none; }
 .paper-rack .rack-hanger {
-  --stock-light: #fffbed;
-  --stock-base: #f5f0dc;
-  --stock-edge: #dbd4b9;
+  --cloth: #233b30;
+  --cloth-light: #40564a;
+  --board: #f3efe4;
   min-width: 0;
 }
 .paper-rack .rack-hanger[data-stock="celadon"] {
-  --stock-light: #eff5e8;
-  --stock-base: #d6e5d6;
-  --stock-edge: #bcceba;
+  --cloth: #334b43;
+  --cloth-light: #576b60;
+  --board: #eeefe5;
 }
 .paper-rack .rack-hanger[data-stock="manila"] {
-  --stock-light: #f5e9d3;
-  --stock-base: #e9d3b3;
-  --stock-edge: #d5bb9a;
+  --cloth: #473d31;
+  --cloth-light: #635749;
+  --board: #f3ebda;
 }
 .paper-rack .rack-sheet {
+  --inset: clamp(.72rem, 2.25cqi, 1.14rem);
   position: relative;
   display: flex;
   flex-direction: column;
-  align-items: stretch;
-  padding: 1.35rem .95rem .7rem;
-  color: #182b22;
-  border: 1px solid rgba(96, 103, 76, .38);
-  border-radius: 2px 2px 3px 3px;
-  background: repeating-linear-gradient(7deg, transparent 0 3px, rgba(103, 99, 67, .026) 3.5px, transparent 4.5px),
-      linear-gradient(116deg, var(--stock-light), var(--stock-base) 63%, var(--stock-edge) 120%);
-  box-shadow: inset 0 1px rgba(255, 255, 250, .9), inset 1px 0 rgba(255, 255, 248, .6), 0 2px 3px #163a211c;
+  color: #21362a;
+  background: url("assets/rack-grain.png"), var(--board);
+  border: 1px solid #727567;
+  border-radius: 1.5px;
+  padding-bottom: .9rem;
+  box-shadow: inset 0 -1px #fbf9ec, 0 1px #bcbbaa, 0 2px #e6e1d1, 0 3px #797c6d,
+    1px 4px 5px #26362830, 4px 12px 17px -8px #29392c50;
+}
+.paper-rack .rack-masthead {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #fbf7e9;
+  padding: 1rem var(--inset) .75rem;
+  border-bottom: 2px solid #b7aa89;
+  background: url("assets/rack-grain.png"), linear-gradient(116deg,var(--cloth-light),var(--cloth) 65%);
+}
+.paper-rack .rack-masthead::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 42%;
+  background: repeating-linear-gradient(58deg, transparent 0 18px, #d8ceab42 18.5px, transparent 19.5px 36px),
+              repeating-linear-gradient(-58deg, transparent 0 18px, #d8ceab35 18.5px, transparent 19.5px 36px);
+  mask-image: linear-gradient(100deg,transparent,#0009);
 }
 .paper-rack .rack-card-head, .paper-rack .rack-id {
-  font: 500 .68rem/1.3 var(--mono, monospace);
-  letter-spacing: .04em;
+  font: 500 clamp(.57rem, 1.35cqi, .64rem)/1.35 var(--mono);
+  letter-spacing: .065em;
 }
 .paper-rack .rack-card-head {
   display: flex;
+  gap: .55rem;
   justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: .2rem .5rem;
-  padding: .46rem 0 .3rem;
-  border-top: 1px solid #31473a8c;
+  align-items: baseline;
+  color: #e0decb;
   text-transform: uppercase;
 }
+.paper-rack .rack-card-head span:last-child { white-space: nowrap; }
 .paper-rack .rack-sheet h3 {
-  margin: .15rem 0 .54rem;
-  font: 400 clamp(1.56rem, 4.5cqi, 2.5rem)/1.02 var(--serif);
-  letter-spacing: -.045em;
+  margin: .35rem 0 0;
+  font: 400 clamp(1.7rem, 4.8cqi, 2.65rem)/1 var(--serif);
+  letter-spacing: -.025em;
 }
-.paper-rack .rack-sheet img {
-  display: block;
-  width: 100%;
-  height: auto;
-  object-fit: contain;
-  background: white;
-  border: 1px solid #5a685e52;
-  user-select: none;
+.paper-rack .rack-mat {
+  margin: .9rem var(--inset) 0;
+  padding: 3px;
+  background: #fffdf5;
+  border: 1px solid #c8c5b7;
+  box-shadow: 0 1px 2px #293b2a14;
 }
-.paper-rack .rack-full-title { margin: .7rem 0 .85rem; font: 400 clamp(.98rem, 2.65cqi, 1.26rem)/1.12 var(--serif); text-wrap: pretty; }
+.paper-rack .rack-sheet img { display: block; width: 100%; height: auto; object-fit: contain; user-select: none; }
+.paper-rack .rack-full-title {
+  margin: .65rem var(--inset) 0;
+  font: 400 clamp(1rem, 2.45cqi, 1.25rem)/1.16 var(--serif);
+  text-wrap: pretty;
+}
 .paper-rack .rack-id {
-  display: block;
-  margin-top: auto;
-  padding-top: .47rem;
-  border-top: 1px dashed #6c7a6494;
-  color: #3f4b3e;
+  margin: .65rem var(--inset) 0;
+  padding-top: .45rem;
+  border-top: 1px solid #a8ad9b;
+  color: #465845;
+}
+.paper-rack[data-enhanced] .rack-viewport {
+  margin-inline: calc(-1 * var(--gutter));
+  padding-inline: var(--gutter);
+  overflow: clip;
+  /* Feather the outer margin while leaving the central reading position opaque. */
+  mask-image: linear-gradient(to right, transparent, #0002 2%, #000a 6%, #000 11%,
+    #000 89%, #000a 94%, #0002 98%, transparent);
 }
 .paper-rack[data-enhanced] .rack-stage {
+  --rack-max-blur: clamp(2.5px, .38cqi, 4px);
   --track-height: clamp(4.4rem, 15cqi, 6.8rem);
   --card-width: clamp(11.1rem, 62cqi, 23.6rem);
   --clamp-end: calc(var(--card-width) * .375 - .45rem);
@@ -108,7 +139,7 @@
   width: 100%;
   max-width: 69rem;
   min-height: 13rem;
-  overflow: clip;
+  overflow: visible;
   touch-action: pan-y pinch-zoom;
   user-select: none;
   cursor: grab;
@@ -122,7 +153,7 @@
   z-index: 0;
   background:
     radial-gradient(ellipse 36% 5.4% at 51% 93%, rgba(52,78,63,.16), transparent 91%),
-    radial-gradient(ellipse 75% 55% at 50% 41%, rgba(246,248,231,.54), transparent 86%);
+    radial-gradient(ellipse 54% 45% at 50% 41%, rgba(246,248,231,.54), transparent 90%);
 }
 .paper-rack[data-enhanced] .rack-hardware {
   display: block;
@@ -138,6 +169,7 @@
 }
 .paper-rack .rack-hardware > g[fill="none"] > * { vector-effect: non-scaling-stroke; }
 .paper-rack[data-enhanced] .rack-hanger {
+  --rack-distance: 0;
   position: absolute;
   width: var(--card-width);
   top: 0;
@@ -145,6 +177,24 @@
   padding-top: var(--clamp-end);
   transform-origin: 50% 0;
   backface-visibility: hidden;
+  filter: blur(calc(var(--rack-distance) * var(--rack-max-blur)))
+          contrast(calc(1 - var(--rack-distance) * .09))
+          saturate(calc(1 - var(--rack-distance) * .16));
+}
+.paper-rack[data-enhanced] .rack-sheet {
+  /* Paper-edge and contact shadows stay attached at every depth. */
+  box-shadow: inset 0 -1px #fbf9ec, 0 1px #bcbbaa, 0 2px #e6e1d1, 0 3px #797c6d,
+    1px 3px 5px #26362830;
+}
+.paper-rack[data-enhanced] .rack-sheet::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  /* Only the opacity of this soft cast shadow changes as the card comes forward. */
+  box-shadow: 4px 10px 12px -6px #2533294d, 9px 19px 24px -9px #25332952;
+  opacity: calc(1 - var(--rack-distance) * .88);
 }
 .paper-rack[data-enhanced] .rack-clamp {
   display: block;
@@ -158,17 +208,6 @@
   transform: translateX(-50%);
   pointer-events: none;
   filter: drop-shadow(.7px 1.5px 1px #283e2b55);
-}
-.paper-rack[data-enhanced] .rack-sheet {
-  padding: clamp(.9rem, 3.4cqi, 1.35rem) clamp(.62rem, 2.55cqi, 1.02rem) .65rem;
-  box-shadow:
-    inset 1px 1px rgba(255, 255, 248, .8), inset -1px -1px rgba(118,115,85,.12),
-    1px 2px 2px rgba(38,55,36,.16), 3px 8px 12px rgba(58,67,45,.12);
-}
-.paper-rack[data-enhanced] .rack-hanger[data-current] .rack-sheet {
-  box-shadow:
-    inset 1px 1px rgba(255, 255, 248, .8), inset -1px -1px rgba(118,115,85,.12),
-    1px 3px 3px #35432e25, 4px 10px 15px #35432e23;
 }
 .paper-rack .rack-sheet:focus-visible, .paper-rack .rack-select:focus-visible {
   outline: 2px solid #246344;

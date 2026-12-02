@@ -169,6 +169,7 @@
               </li>
             </ol>
           </div>
+          <ol class="dispatch-board" aria-label="Previously drawn sheets"></ol>
         </div>
         <p class="sr-only" data-announcement role="status" aria-live="polite" aria-atomic="true"></p>
       </section>
@@ -182,6 +183,7 @@
           </div>
         </div>
 
+        <div class="rack-viewport">
         <div class="rack-stage" id="paper-track">
           <svg class="rack-hardware" viewBox="0 0 1000 150" preserveAspectRatio="none" aria-hidden="true" focusable="false">
             <defs>
@@ -194,28 +196,40 @@
               <linearGradient id="rack-clipmetal" x1="0" x2="0" y1="0" y2="1">
                 <stop stop-color="#7a8c81"/><stop offset=".17" stop-color="#f4f6ed"/><stop offset=".28" stop-color="#d9e0d6"/><stop offset=".48" stop-color="#929f93"/><stop offset=".72" stop-color="#f4f7ee"/><stop offset=".86" stop-color="#afbbae"/><stop offset="1" stop-color="#65776c"/>
               </linearGradient>
+              <linearGradient id="rack-brass" x2=".25" y2="1">
+                <stop stop-color="#74684f"/><stop offset=".2" stop-color="#e9ddbd"/><stop offset=".41" stop-color="#b5a17a"/><stop offset=".62" stop-color="#f4ebd5"/><stop offset="1" stop-color="#807156"/>
+              </linearGradient>
+              <linearGradient id="rack-bar" x2="0" y2="1">
+                <stop stop-color="#586456"/><stop offset=".24" stop-color="#293c31"/><stop offset=".65" stop-color="#18291f"/><stop offset="1" stop-color="#344539"/>
+              </linearGradient>
+              <g id="rack-jaw">
+                <path d="M-5 -4 Q-5 -5 -3 -5 H3 Q5 -5 5 -3 L4 5 H-4Z" fill="url(#rack-brass)" stroke="#756b56" stroke-width=".55"/>
+                <path d="M-3 2.3h6M-2.8 3.7h5.6" stroke="#756c56" stroke-width=".48"/>
+                <circle cy="-2" r="1.3" fill="#625d4d"/><circle cy="-2.3" r=".7" fill="#dfd4b9"/>
+              </g>
               <symbol id="rack-clamp-shape" viewBox="0 0 240 96">
-                <rect x="109" y="1.5" width="23" height="12.5" rx="1.7" fill="#27342f" stroke="#46564c" stroke-width="1.3"/>
-                <path d="M111 3h18M111 12.5h18" stroke="#85958a" opacity=".72"/>
-                <path d="M120 14v9" fill="none" stroke="#52645a" stroke-width="3.6"/>
-                <path d="M111 34c0-7 5-12 11-12 7 0 11 5 11 11 0 6-4 10-11 14-2 1-2 3-2 5v11"
-                      fill="none" stroke="#3c4b42" stroke-width="3.25" stroke-linecap="round"/>
-                <path d="M110.5 33c0-7 5-12 11-12 7 0 11 5 11 11 0 6-4 10-11 14-2 1-2 3-2 5v11"
-                      fill="none" stroke="#d5dfd5" stroke-width="1.3" stroke-linecap="round"/>
-                <path d="m120 61 102 28q2 1 0 2H18q-2-1 0-2Z" fill="none" stroke="#48564d" stroke-width="3" stroke-linejoin="round"/>
-                <path d="m120 60 102 28M18 88l102-28M18 90h203" fill="none" stroke="#f3f7ee" stroke-width="1.25" stroke-linejoin="round"/>
-                <rect x="17" y="87.5" width="12" height="6.5" rx=".9" fill="url(#rack-clipmetal)" stroke="#657468" stroke-width=".8"/>
-                <rect x="211" y="87.5" width="12" height="6.5" rx=".9" fill="url(#rack-clipmetal)" stroke="#657468" stroke-width=".8"/>
+                <rect x="112" y="2" width="16" height="10" rx="2.4" fill="url(#rack-brass)" stroke="#575a4a" stroke-width=".7"/>
+                <path d="M115 3.6v6M125 3.6v6" stroke="#f5ecd6" stroke-width=".8"/>
+                <circle cx="120" cy="7" r="2" fill="#435248"/><path d="m119 7.7 2-1.4" stroke="#d6d2b9" stroke-width=".6"/>
+                <path d="M120 12v6m-5 10c0-5 3-8 7-8s7 3 7 7c0 5-3 7-6 10-2 2-3 3-3 7v7" stroke="#636c60" stroke-width="2.7" stroke-linecap="round" fill="none"/>
+                <path d="M115 27c0-5 3-8 7-8s7 3 7 7c0 4-3 7-6 9" stroke="#f5f5e9" stroke-width=".8" fill="none"/>
+                <path d="m120 49-98 33m98-33 98 33" stroke="#7c7d69" stroke-width="1.35" fill="none"/>
+                <path d="m120 48-98 33m98-33 98 33" stroke="#e9e5cd" stroke-width=".65" fill="none"/>
+                <path d="M17 82 Q23 79.8 35 80 H205 Q218 80 223 82 V87 H17Z" fill="url(#rack-bar)" stroke="#324436" stroke-width=".7"/>
+                <path d="M20 82h200" stroke="#baa986" stroke-width=".6"/><path d="M20 85.8h200" stroke="#758071" stroke-width=".55"/>
+                <use href="#rack-jaw" transform="translate(25 90)"/><use href="#rack-jaw" transform="translate(215 90)"/>
               </symbol>
             </defs>
             <g fill="url(#rack-chrome)" stroke="#66786b" stroke-width="1">
               <rect x="314" y="3" width="10" height="109" rx="2.5"/><rect x="675" y="3" width="10" height="109" rx="2.5"/>
+              <path d="M311 15h16v4h-16zM672 15h16v4h-16zM312 103h14v6h-14zM673 103h14v6h-14z" fill="url(#rack-brass)" stroke="#767861" stroke-width=".6"/>
               <ellipse cx="319" cy="4" rx="16" ry="3.2"/><ellipse cx="680" cy="4" rx="16" ry="3.2"/>
             </g>
             <g fill="none">
               <ellipse cx="500" cy="78" rx="375" ry="37" stroke="#25322b" stroke-width="8.2"/>
               <ellipse cx="500" cy="75.7" rx="375" ry="37" stroke="url(#rack-steel)" stroke-width="5.2"/>
               <ellipse cx="500" cy="73.6" rx="375" ry="37" stroke="#eff5ea" opacity=".8" stroke-width="1.2"/>
+              <path d="M126 79a374 36 0 0 0 748 0" stroke="#c4b697" stroke-width="1.2"/>
               <path d="M125 84a375 37 0 0 1 750 0" stroke="#1e2823" stroke-width="7.5"/>
               <path d="M125 78a375 37 0 0 1 750 0" stroke="#49554e" stroke-width="10.5"/>
               <path d="M125 75.6a375 37 0 0 1 750 0" stroke="url(#rack-steel)" stroke-width="6.5"/>
@@ -226,9 +240,11 @@
           <article class="rack-hanger" data-stock="ivory">
             <svg class="rack-clamp" viewBox="0 0 240 96" aria-hidden="true" focusable="false"><use href="#rack-clamp-shape"/></svg>
             <a class="rack-sheet" href="https://arxiv.org/abs/2605.19949" target="_blank" rel="noopener noreferrer" draggable="false">
-              <div class="rack-card-head"><span>3D reconstruction</span><span>2026</span></div>
-              <h3>AnyCity</h3>
-              <img src="assets/anycity-teaser.webp" alt="Sparse aerial views and the urban scenes reconstructed from them, with baseline comparisons." width="1600" height="516" loading="lazy" decoding="sync" draggable="false">
+              <div class="rack-masthead">
+                <div class="rack-card-head"><span>3D reconstruction</span><span>2026</span></div>
+                <h3>AnyCity</h3>
+              </div>
+              <div class="rack-mat"><img src="assets/anycity-teaser.webp" alt="Sparse aerial views and the urban scenes reconstructed from them, with baseline comparisons." width="1600" height="516" loading="lazy" decoding="sync" draggable="false"></div>
               <p class="rack-full-title">Feed-Forward Gaussian Splatting from Sparse Aerial Views</p>
               <span class="rack-id">arXiv 2605.19949 ↗</span>
             </a>
@@ -236,27 +252,33 @@
           <article class="rack-hanger" data-stock="celadon">
             <svg class="rack-clamp" viewBox="0 0 240 96" aria-hidden="true" focusable="false"><use href="#rack-clamp-shape"/></svg>
             <div class="rack-sheet">
-              <div class="rack-card-head"><span>World models</span><span>AAAI 2027</span></div>
-              <h3>Wander-VAG</h3>
-              <img src="assets/wandervag.webp" alt="Panoramic rollouts, depth maps and a 3D reconstruction alongside a comparison of video, action and geometry modeling approaches." width="1277" height="1021" loading="lazy" decoding="sync" draggable="false">
+              <div class="rack-masthead">
+                <div class="rack-card-head"><span>World models</span><span>AAAI 2027</span></div>
+                <h3>Wander-VAG</h3>
+              </div>
+              <div class="rack-mat"><img src="assets/wandervag.webp" alt="Panoramic rollouts, depth maps and a 3D reconstruction alongside a comparison of video, action and geometry modeling approaches." width="1277" height="1021" loading="lazy" decoding="sync" draggable="false"></div>
               <p class="rack-full-title">Unified Video-Action-Geometry World Modeling for Causal Panoramic Exploration</p>
             </div>
           </article>
           <article class="rack-hanger" data-stock="ivory">
             <svg class="rack-clamp" viewBox="0 0 240 96" aria-hidden="true" focusable="false"><use href="#rack-clamp-shape"/></svg>
             <div class="rack-sheet">
-              <div class="rack-card-head"><span>Embodied agents</span><span>2026</span></div>
-              <h3>VibeArena</h3>
-              <img src="assets/vibearena.webp" alt="Generated environments, articulated objects with accessible interiors and robots interacting with them." width="1600" height="735" loading="lazy" decoding="sync" draggable="false">
+              <div class="rack-masthead">
+                <div class="rack-card-head"><span>Embodied agents</span><span>2026</span></div>
+                <h3>VibeArena</h3>
+              </div>
+              <div class="rack-mat"><img src="assets/vibearena.webp" alt="Generated environments, articulated objects with accessible interiors and robots interacting with them." width="1600" height="735" loading="lazy" decoding="sync" draggable="false"></div>
               <p class="rack-full-title">Self-Evolving Executable Worlds for Embodied Agents</p>
             </div>
           </article>
           <article class="rack-hanger" data-stock="celadon">
             <svg class="rack-clamp" viewBox="0 0 240 96" aria-hidden="true" focusable="false"><use href="#rack-clamp-shape"/></svg>
             <a class="rack-sheet" href="https://arxiv.org/abs/2604.10125" target="_blank" rel="noopener noreferrer" draggable="false">
-              <div class="rack-card-head"><span>Scene generation</span><span>2026</span></div>
-              <h3>PhyMix</h3>
-              <img src="assets/phymix-teaser.webp" alt="PhyMix paper overview showing the generation and physical evaluation of indoor scenes." width="1600" height="864" loading="lazy" decoding="sync" draggable="false">
+              <div class="rack-masthead">
+                <div class="rack-card-head"><span>Scene generation</span><span>2026</span></div>
+                <h3>PhyMix</h3>
+              </div>
+              <div class="rack-mat"><img src="assets/phymix-teaser.webp" alt="PhyMix paper overview showing the generation and physical evaluation of indoor scenes." width="1600" height="864" loading="lazy" decoding="sync" draggable="false"></div>
               <p class="rack-full-title">Towards Physically Consistent Single-Image 3D Indoor Scene Generation with Implicit–Explicit Optimization</p>
               <span class="rack-id">arXiv 2604.10125 ↗</span>
             </a>
@@ -264,13 +286,16 @@
           <article class="rack-hanger" data-stock="manila">
             <svg class="rack-clamp" viewBox="0 0 240 96" aria-hidden="true" focusable="false"><use href="#rack-clamp-shape"/></svg>
             <a class="rack-sheet" href="https://arxiv.org/abs/2606.08440" target="_blank" rel="noopener noreferrer" draggable="false">
-              <div class="rack-card-head"><span>Robotic grasping</span><span>2026</span></div>
-              <h3>GraspFoM</h3>
-              <img src="assets/graspfom-teaser.webp" alt="Input scenes and GraspFoM grasp predictions across HOPE-Image, GraspClutter6D, MessyKitchens and Occluded-Objects." width="1600" height="768" loading="lazy" decoding="sync" draggable="false">
+              <div class="rack-masthead">
+                <div class="rack-card-head"><span>Robotic grasping</span><span>2026</span></div>
+                <h3>GraspFoM</h3>
+              </div>
+              <div class="rack-mat"><img src="assets/graspfom-teaser.webp" alt="Input scenes and GraspFoM grasp predictions across HOPE-Image, GraspClutter6D, MessyKitchens and Occluded-Objects." width="1600" height="768" loading="lazy" decoding="sync" draggable="false"></div>
               <p class="rack-full-title">Towards Reconstruction-Driven Robotic Grasping with 3D Foundation Priors</p>
               <span class="rack-id">arXiv 2606.08440 ↗</span>
             </a>
           </article>
+        </div>
         </div>
         <span class="sr-only" data-paper-status role="status" aria-atomic="true"></span>
       </section>
