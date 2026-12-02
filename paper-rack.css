@@ -1,0 +1,193 @@
+.paper-rack {
+  container-type: inline-size;
+  color: var(--ink, #13291f);
+}
+.paper-rack [hidden] { display: none !important; }
+.paper-rack .rack-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.paper-rack .rack-heading h2 { margin: 0; text-transform: none; font-family: var(--serif); font-weight: 400; }
+.paper-rack .rack-heading h2 em { font-style: italic; }
+.paper-rack .rack-controls { display: flex; align-items: center; gap: .35rem; }
+.paper-rack .rack-controls button {
+  display: grid;
+  width: 2.65rem;
+  height: 2.65rem;
+  place-items: center;
+  padding: 0;
+  border: 1px solid #526951;
+  border-radius: 0;
+  background: rgba(246, 250, 241, .3);
+}
+.paper-rack .rack-controls svg { width: 1.05rem; height: 1.05rem; }
+.paper-rack .rack-controls path { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.paper-rack .rack-controls button:is(:hover, :focus-visible) { background: #244b39; border-color: #244b39; color: #f8f8ed; }
+.paper-rack .rack-stage {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 1rem;
+}
+.paper-rack .rack-hardware, .paper-rack .rack-clamp { display: none; }
+.paper-rack .rack-hanger {
+  --stock-light: #fffbed;
+  --stock-base: #f5f0dc;
+  --stock-edge: #dbd4b9;
+  min-width: 0;
+}
+.paper-rack .rack-hanger[data-stock="celadon"] {
+  --stock-light: #eff5e8;
+  --stock-base: #d6e5d6;
+  --stock-edge: #bcceba;
+}
+.paper-rack .rack-hanger[data-stock="manila"] {
+  --stock-light: #f5e9d3;
+  --stock-base: #e9d3b3;
+  --stock-edge: #d5bb9a;
+}
+.paper-rack .rack-sheet {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 1.35rem .95rem .7rem;
+  color: #182b22;
+  border: 1px solid rgba(96, 103, 76, .38);
+  border-radius: 2px 2px 3px 3px;
+  background: repeating-linear-gradient(7deg, transparent 0 3px, rgba(103, 99, 67, .026) 3.5px, transparent 4.5px),
+      linear-gradient(116deg, var(--stock-light), var(--stock-base) 63%, var(--stock-edge) 120%);
+  box-shadow: inset 0 1px rgba(255, 255, 250, .9), inset 1px 0 rgba(255, 255, 248, .6), 0 2px 3px #163a211c;
+}
+.paper-rack .rack-card-head, .paper-rack .rack-id {
+  font: 500 .68rem/1.3 var(--mono, monospace);
+  letter-spacing: .04em;
+}
+.paper-rack .rack-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .2rem .5rem;
+  padding: .46rem 0 .3rem;
+  border-top: 1px solid #31473a8c;
+  text-transform: uppercase;
+}
+.paper-rack .rack-sheet h3 {
+  margin: .15rem 0 .54rem;
+  font: 400 clamp(1.56rem, 4.5cqi, 2.5rem)/1.02 var(--serif);
+  letter-spacing: -.045em;
+}
+.paper-rack .rack-sheet img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  background: white;
+  border: 1px solid #5a685e52;
+  user-select: none;
+}
+.paper-rack .rack-full-title { margin: .7rem 0 .85rem; font: 400 clamp(.98rem, 2.65cqi, 1.26rem)/1.12 var(--serif); text-wrap: pretty; }
+.paper-rack .rack-id {
+  display: block;
+  margin-top: auto;
+  padding-top: .47rem;
+  border-top: 1px dashed #6c7a6494;
+  color: #3f4b3e;
+}
+.paper-rack[data-enhanced] .rack-stage {
+  --track-height: clamp(4.4rem, 15cqi, 6.8rem);
+  --card-width: clamp(11.1rem, 62cqi, 23.6rem);
+  --clamp-end: calc(var(--card-width) * .375 - .45rem);
+  position: relative;
+  isolation: isolate;
+  display: block;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 69rem;
+  min-height: 13rem;
+  overflow: clip;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  cursor: grab;
+}
+.paper-rack[data-enhanced] .rack-stage.is-dragging { cursor: grabbing; }
+.paper-rack[data-enhanced] .rack-stage::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 36% 5.4% at 51% 93%, rgba(52,78,63,.16), transparent 91%),
+    radial-gradient(ellipse 75% 55% at 50% 41%, rgba(246,248,231,.54), transparent 86%);
+}
+.paper-rack[data-enhanced] .rack-hardware {
+  display: block;
+  position: absolute;
+  z-index: 1;
+  width: 100%;
+  height: var(--track-height);
+  top: 0;
+  left: 0;
+  overflow: visible;
+  filter: drop-shadow(0 3px 2px #37533d30);
+  pointer-events: none;
+}
+.paper-rack .rack-hardware > g[fill="none"] > * { vector-effect: non-scaling-stroke; }
+.paper-rack[data-enhanced] .rack-hanger {
+  position: absolute;
+  width: var(--card-width);
+  top: 0;
+  left: 50%;
+  padding-top: var(--clamp-end);
+  transform-origin: 50% 0;
+  backface-visibility: hidden;
+}
+.paper-rack[data-enhanced] .rack-clamp {
+  display: block;
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: -.45rem;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  transform: translateX(-50%);
+  pointer-events: none;
+  filter: drop-shadow(.7px 1.5px 1px #283e2b55);
+}
+.paper-rack[data-enhanced] .rack-sheet {
+  padding: clamp(.9rem, 3.4cqi, 1.35rem) clamp(.62rem, 2.55cqi, 1.02rem) .65rem;
+  box-shadow:
+    inset 1px 1px rgba(255, 255, 248, .8), inset -1px -1px rgba(118,115,85,.12),
+    1px 2px 2px rgba(38,55,36,.16), 3px 8px 12px rgba(58,67,45,.12);
+}
+.paper-rack[data-enhanced] .rack-hanger[data-current] .rack-sheet {
+  box-shadow:
+    inset 1px 1px rgba(255, 255, 248, .8), inset -1px -1px rgba(118,115,85,.12),
+    1px 3px 3px #35432e25, 4px 10px 15px #35432e23;
+}
+.paper-rack .rack-sheet:focus-visible, .paper-rack .rack-select:focus-visible {
+  outline: 2px solid #246344;
+  outline-offset: 2px;
+}
+
+.paper-rack .rack-select {
+  position: absolute;
+  z-index: 3;
+  inset: var(--clamp-end) 0 0;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  border-radius: 3px;
+  color: inherit;
+}
+@container (max-width: 25rem) {
+  .paper-rack .rack-heading { flex-wrap: wrap; gap: .6rem; }
+  .paper-rack .rack-heading h2 { font-size: clamp(1.6rem, 7.35cqi, 1.9rem); }
+  .paper-rack .rack-controls button { width: 2.5rem; height: 2.5rem; }
+  .paper-rack .rack-card-head { font-size: .60rem; letter-spacing: .005em; }
+}

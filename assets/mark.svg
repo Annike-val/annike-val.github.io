@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <g stroke="#142a22" stroke-width="2.4" stroke-linejoin="round">
+    <path d="M4 18 32 3l28 15v28L32 61 4 46Z" fill="#142a22"/>
+    <path d="m4 18 28-15 28 15-28 15Z" fill="#ddf5e6"/>
+    <path d="m32 33 28-15v28L32 61Z" fill="#a3d9bc"/>
+  </g>
+  <path fill="#142a22" d="m4 18 14-7.5L32 18l-14 7.5Zm28 0 14-7.5L60 18l-14 7.5Z"/>
+  <g transform="matrix(1 .49 0 1 0 0)">
+    <g class="cube-eye">
+      <path d="M7.5 26.5Q16.8 12.6 28.5 26.5 19.1 40.4 7.5 26.5Z" fill="#f4fff1"/>
+      <circle cx="19.3" cy="26.4" r="4.6" fill="#142a22"/>
+      <circle cx="20.7" cy="24.8" r="1.15" fill="#f4fff1"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#dbe9d6">
+  <meta name="description" content="Dongli Wu is a PhD student at HKUST(GZ) studying how AI agents build 3D scenes.">
+  <title>Dongli Wu — 3D Vision &amp; Embodied AI</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="activity-dispenser.css">
+  <link rel="stylesheet" href="paper-rack.css">
+  <script src="type-stream.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="activity-dispenser.js" defer></script>
+  <script src="paper-rack.js" defer></script>
+</head>
+<body>
+  <div class="facade" aria-hidden="true"><div class="facade-panel"></div></div>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="bar wrap">
+      <a class="home-mark" href="#profile" aria-label="Back to profile">
+        <svg class="cube-mark" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+          <g stroke="#142a22" stroke-width="2.4" stroke-linejoin="round">
+            <path d="M4 18 32 3l28 15v28L32 61 4 46Z" fill="#142a22"/>
+            <path d="m4 18 28-15 28 15-28 15Z" fill="#ddf5e6"/>
+            <path d="m32 33 28-15v28L32 61Z" fill="#a3d9bc"/>
+          </g>
+          <path fill="#142a22" d="m4 18 14-7.5L32 18l-14 7.5Zm28 0 14-7.5L60 18l-14 7.5Z"/>
+          <g transform="matrix(1 .49 0 1 0 0)">
+            <g class="cube-eye">
+              <path d="M7.5 26.5Q16.8 12.6 28.5 26.5 19.1 40.4 7.5 26.5Z" fill="#f4fff1"/>
+              <circle cx="19.3" cy="26.4" r="4.6" fill="#142a22"/>
+              <circle cx="20.7" cy="24.8" r="1.15" fill="#f4fff1"/>
+            </g>
+          </g>
+        </svg>
+      </a>
+      <nav class="navigation" aria-label="Main navigation">
+        <a href="#activity">Activity</a>
+        <a href="#papers">Papers</a>
+      </nav>
+      <button class="motion-toggle" type="button" aria-label="Pause animations" title="Pause animations" hidden>
+        <span class="motion-glyph" aria-hidden="true"></span>
+      </button>
+      <a class="github" href="https://github.com/Annike-val" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .9a11.1 11.1 0 0 0-3.5 21.63c.55.1.76-.24.76-.53v-2.07c-3.09.67-3.74-1.31-3.74-1.31-.51-1.28-1.24-1.62-1.24-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.7 1.15 1.7 1.15.99 1.69 2.6 1.2 3.24.92.1-.72.39-1.2.71-1.48-2.47-.28-5.07-1.24-5.07-5.49 0-1.21.43-2.2 1.15-2.98-.12-.28-.5-1.41.11-2.94 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.12-1.44 3.05-1.14 3.05-1.14.61 1.53.23 2.66.12 2.94.71.78 1.14 1.77 1.14 2.98 0 4.27-2.6 5.2-5.08 5.48.4.35.75 1.02.75 2.06V22c0 .3.2.64.76.53A11.1 11.1 0 0 0 12 .9Z"/></svg>
+        <span>GitHub</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="profile" class="hero" aria-labelledby="name">
+      <div class="hero-inner wrap">
+        <p class="eyebrow"><span class="hairline"></span>PhD researcher <span class="dot">/</span> HKUST(GZ)</p>
+          <h1 id="name" aria-label="Dongli Wu">
+            <span class="name-line" aria-hidden="true"><span class="name-letter" style="--i:0">D</span><span class="name-letter" style="--i:1">o</span><span class="name-letter" style="--i:2">n</span><span class="name-letter" style="--i:3">g</span><span class="name-letter" style="--i:4">l</span><span class="name-letter" style="--i:5">i</span></span>
+            <span class="name-line" aria-hidden="true"><span class="name-letter" style="--i:6">W</span><span class="name-letter" style="--i:7">u</span></span>
+          </h1>
+        <figure class="word-scene" id="word-scene" role="img" aria-label="Letters fall from an iridescent crescent toward a green typewriter. Its paper reads Agentic Scene Build, World Models, and Physical Scenes.">
+          <div class="type-stage">
+            <svg class="night-window" viewBox="0 0 1000 1120" aria-hidden="true" focusable="false">
+              <defs>
+                <linearGradient id="night" x2="1" y2="1"><stop stop-color="#141b1d"/><stop offset=".6" stop-color="#090c10"/><stop offset="1" stop-color="#19201e"/></linearGradient>
+                <linearGradient id="opal" x1=".1" y1=".95" x2=".95" y2=".15">
+                  <stop stop-color="#1c1a2b"/><stop offset=".16" stop-color="#78aaa5"/><stop offset=".28" stop-color="#1e2f38"/><stop offset=".48" stop-color="#151521"/><stop offset=".61" stop-color="#725f81"/><stop offset=".7" stop-color="#b6928b"/><stop offset=".8" stop-color="#25343d"/><stop offset="1" stop-color="#93bdb2"/>
+                </linearGradient>
+              </defs>
+              <path fill="url(#night)" d="M414 94 893 15 893 313 414 410Z"/>
+              <g data-moon>
+                <path d="M550 183 C577 192 604 174 605 149 C606 131 598 115 584 104 C613 115 629 151 615 178 C601 205 568 204 550 183Z" fill="url(#opal)" stroke="#a4aca6" stroke-width="1.15"/>
+                <path d="M555 186 Q575 194 592 180 M605 143 Q604 125 592 113" fill="none" stroke="#d7d5bf" stroke-linecap="round" stroke-width="1.4"/>
+              </g>
+            </svg>
+            <canvas data-type-stream width="1000" height="1120" aria-hidden="true"></canvas>
+            <svg class="type-lettering" viewBox="0 0 1000 1120" aria-hidden="true" focusable="false">
+              <defs>
+                <path data-glyph-route d="M550 183 C610 238 480 278 495 344 S427 417 378 440 S262 443 258 515 S162 633 123 672 S69 784 88 863 S41 1018 65 1079"/>
+                <path data-glyph-route d="M550 183 C589 235 492 277 506 353 S527 404 570 433 S663 473 689 534 S789 610 819 669 S866 814 850 890 S921 993 914 1055"/>
+                <path data-glyph-route d="M550 183 C567 238 473 296 493 365 S425 423 427 476 S380 551 411 589 S417 676 409 725 S524 897 530 1090"/>
+                <path data-glyph-route d="M550 183 C609 242 508 306 502 363 S472 424 537 470 S646 505 670 576 S765 622 798 688 S829 801 825 872 S899 932 876 1050"/>
+              </defs>
+              <g class="typewriter-assembly">
+                <g transform="translate(100 385) scale(.923076923)">
+                  <image id="machine-face" href="assets/typewriter.webp" width="780" height="780"/>
+                  <defs>
+                    <clipPath id="struck-key"><rect data-key-clip/></clipPath>
+                    <linearGradient id="slug-metal"><stop stop-color="#20241f"/><stop offset=".42" stop-color="#eadbb6"/><stop offset=".61" stop-color="#9c988a"/><stop offset="1" stop-color="#32362e"/></linearGradient>
+                  </defs>
+                  <g data-key-action visibility="hidden">
+                    <rect data-key-well fill="#1d1c17" stroke="#544938" stroke-width="2"/>
+                    <g data-key-travel><g clip-path="url(#struck-key)"><use href="#machine-face"/></g></g>
+                  </g>
+                  <g data-hammer visibility="hidden">
+                    <path data-hammer-arm stroke="#21231e" stroke-width="8" fill="none"/>
+                    <path data-hammer-light stroke="#c8bda3" stroke-width="3" fill="none"/>
+                    <rect data-type-slug width="14" height="18" x="-7" y="-14" rx="2" fill="url(#slug-metal)" stroke="#282922" stroke-width="1.6"/>
+                  </g>
+                </g>
+                <g transform="translate(327 0) rotate(.9 0 460)" class="typed-lines" xml:space="preserve">
+                  <text x="0" y="455" textLength="305" lengthAdjust="spacingAndGlyphs">Agentic Scene Build</text>
+                  <text x="0" y="510">World Models</text>
+                  <text x="0" y="565">Physical Scenes</text>
+                  <rect class="typing-cursor" width="12" height="2" fill="#314b3a" opacity="0"/>
+                </g>
+              </g>
+            </svg>
+          </div>
+        </figure>
+        <div class="profile-copy" id="biography">
+          <svg class="profile-portrait" viewBox="9 0 366 512" role="img" aria-label="Portrait of Dongli Wu">
+            <defs><clipPath id="portrait-edge"><path d="M0 512V448Q-1 432 5 409L25 331Q34 297 49 287Q66 278 111 270Q105 254 104 241Q87 235 81 218Q76 206 79 182L83 164Q73 154 72 135Q60 113 67 86Q65 64 78 47Q84 36 97 28L108 9 122 0H163Q175 6 190 16Q213 9 235 5Q260 -1 276 3Q298 8 305 22Q314 36 312 51Q331 54 336 81Q343 100 340 126Q338 152 320 166L309 178Q321 198 312 223Q305 254 273 262L263 263 250 284Q270 295 291 310L328 338Q351 351 365 397Q371 418 370 441L381 485Q384 501 384 512Z"/></clipPath></defs>
+            <image href="assets/dongli-selfie.jpg" width="384" height="512" clip-path="url(#portrait-edge)"/>
+          </svg>
+          <p class="education">I’m a PhD student at the <a href="https://www.hkust-gz.edu.cn/">Hong Kong University of Science and Technology (Guangzhou)</a>. My primary advisor is <a href="https://www.ai4dcity.com/team/">Prof. Wufan Zhao</a> of the <a href="https://www.ai4dcity.com/">AI4City Lab</a>, and my co-advisor is <a href="https://researchportal.hkust.edu.hk/en/persons/fangneng-zhan/">Prof. Fangneng Zhan</a> at HKUST. I earned my M.Sc. in Mechanical Engineering (Robotics) from the <a href="https://www.nus.edu.sg/">National University of Singapore</a> and my B.Eng. in Spacecraft Control and Information Engineering from <a href="https://ev.buaa.edu.cn/">Beihang University</a>.</p>
+          <p class="bio" data-biography>Now I study how <strong>AI agents build 3D scenes.</strong></p>
+          <p>I’m open to research collaborations and internships.</p>
+        </div>
+        <div class="hero-actions">
+          <a class="primary" href="#papers">Selected papers</a>
+          <a class="text-link" href="#activity">Recent activity</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="research-sequence wrap">
+      <section id="activity" class="activity" data-dispenser aria-labelledby="activity-title">
+        <h2 id="activity-title">Recent <em>activity</em></h2>
+        <div class="dispatch-display">
+          <div class="dispatch-unit">
+            <img class="dispatch-photo" src="assets/dispenser-cutout.webp" width="1536" height="1024" alt="" loading="lazy" draggable="false">
+            <ol class="dispatch-pages" id="dispatch-pages" aria-label="Recent paper activity">
+              <li class="dispatch-note">
+                <div class="dispatch-stock">
+                  <div class="dispatch-imprint"><time datetime="2026-12">December 2026</time><svg class="dispatch-print" viewBox="0 0 44 28" aria-hidden="true"><ellipse cx="22" cy="14" rx="19" ry="8"/><ellipse cx="22" cy="14" rx="11" ry="11"/><ellipse cx="22" cy="14" rx="5" ry="11"/><path d="M4 14h36m-28-4q10 4 20 0m-20 8q10-4 20 0"/></svg></div>
+                  <h3>Wander-VAG</h3>
+                  <p>Accepted to the AAAI 2027 main track.</p>
+                </div>
+              </li>
+              <li class="dispatch-note">
+                <div class="dispatch-stock">
+                  <div class="dispatch-imprint"><span>Conference submission</span><svg class="dispatch-print" viewBox="0 0 44 28" aria-hidden="true"><path d="m4 7 17 9L39 7M4 7h35v17H4z"/></svg></div>
+                  <h3>CVPR 2027</h3>
+                  <p>Two papers submitted.</p>
+                </div>
+              </li>
+              <li class="dispatch-note">
+                <div class="dispatch-stock">
+                  <div class="dispatch-imprint"><span>Journal submission</span><svg class="dispatch-print" viewBox="0 0 44 28" aria-hidden="true"><path d="m4 7 17 9L39 7M4 7h35v17H4z"/></svg></div>
+                  <h3>IEEE TVCG</h3>
+                  <p>One paper submitted.</p>
+                </div>
+              </li>
+              <li class="dispatch-note">
+                <div class="dispatch-stock">
+                  <div class="dispatch-imprint"><span>Journal submission</span><svg class="dispatch-print" viewBox="0 0 44 28" aria-hidden="true"><path d="m4 7 17 9L39 7M4 7h35v17H4z"/></svg></div>
+                  <h3>IEEE RA-L</h3>
+                  <p>One paper submitted.</p>
+                </div>
+              </li>
+              <li class="dispatch-note">
+                <div class="dispatch-stock">
+                  <div class="dispatch-imprint"><span>Conference submission</span><svg class="dispatch-print" viewBox="0 0 44 28" aria-hidden="true"><path d="m4 7 17 9L39 7M4 7h35v17H4z"/></svg></div>
+                  <h3>ICLR 2027</h3>
+                  <p>One paper submitted.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+        <p class="sr-only" data-announcement role="status" aria-live="polite" aria-atomic="true"></p>
+      </section>
+
+      <section id="papers" class="papers paper-rack" aria-labelledby="papers-title">
+        <div class="rack-heading">
+          <h2 id="papers-title">Selected <em>papers</em></h2>
+          <div class="rack-controls" role="group" aria-label="Browse selected papers" hidden>
+            <button type="button" data-direction="-1" aria-label="Previous paper" aria-controls="paper-track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
+            <button type="button" data-direction="1" aria-label="Next paper" aria-controls="paper-track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>
+          </div>
+        </div>
+
+        <div class="rack-stage" id="paper-track">
+          <svg class="rack-hardware" viewBox="0 0 1000 150" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="rack-steel" x1="0" x2=".98" y1="0" y2=".19" gradientUnits="objectBoundingBox">
+                <stop stop-color="#566962"/><stop offset=".18" stop-color="#a4b3ac"/><stop offset=".3" stop-color="#fafcf6"/><stop offset=".41" stop-color="#acb8af"/><stop offset=".62" stop-color="#65796e"/><stop offset=".76" stop-color="#e5ebe1"/><stop offset="1" stop-color="#748279"/>
+              </linearGradient>
+              <linearGradient id="rack-chrome" x1="0" y1="0" x2="1" y2="0">
+                <stop stop-color="#65746b"/><stop offset=".17" stop-color="#aeb9ae"/><stop offset=".3" stop-color="#f8fff6"/><stop offset=".43" stop-color="#dae3d8"/><stop offset=".6" stop-color="#87958a"/><stop offset=".78" stop-color="#d1dacf"/><stop offset="1" stop-color="#67786e"/>
+              </linearGradient>
+              <linearGradient id="rack-clipmetal" x1="0" x2="0" y1="0" y2="1">
+                <stop stop-color="#7a8c81"/><stop offset=".17" stop-color="#f4f6ed"/><stop offset=".28" stop-color="#d9e0d6"/><stop offset=".48" stop-color="#929f93"/><stop offset=".72" stop-color="#f4f7ee"/><stop offset=".86" stop-color="#afbbae"/><stop offset="1" stop-color="#65776c"/>
+              </linearGradient>
+              <symbol id="rack-clamp-shape" viewBox="0 0 240 96">
+                <rect x="109" y="1.5" width="23" height="12.5" rx="1.7" fill="#27342f" stroke="#46564c" stroke-width="1.3"/>
+                <path d="M111 3h18M111 12.5h18" stroke="#85958a" opacity=".72"/>
+                <path d="M120 14v9" fill="none" stroke="#52645a" stroke-width="3.6"/>
+                <path d="M111 34c0-7 5-12 11-12 7 0 11 5 11 11 0 6-4 10-11 14-2 1-2 3-2 5v11"
+                      fill="none" stroke="#3c4b42" stroke-width="3.25" stroke-linecap="round"/>
+                <path d="M110.5 33c0-7 5-12 11-12 7 0 11 5 11 11 0 6-4 10-11 14-2 1-2 3-2 5v11"
+                      fill="none" stroke="#d5dfd5" stroke-width="1.3" stroke-linecap="round"/>
+                <path d="m120 61 102 28q2 1 0 2H18q-2-1 0-2Z" fill="none" stroke="#48564d" stroke-width="3" stroke-linejoin="round"/>
+                <path d="m120 60 102 28M18 88l102-28M18 90h203" fill="none" stroke="#f3f7ee" stroke-width="1.25" stroke-linejoin="round"/>
+                <rect x="17" y="87.5" width="12" height="6.5" rx=".9" fill="url(#rack-clipmetal)" stroke="#657468" stroke-width=".8"/>
+                <rect x="211" y="87.5" width="12" height="6.5" rx=".9" fill="url(#rack-clipmetal)" stroke="#657468" stroke-width=".8"/>
+              </symbol>
+            </defs>
+            <g fill="url(#rack-chrome)" stroke="#66786b" stroke-width="1">
+              <rect x="314" y="3" width="10" height="109" rx="2.5"/><rect x="675" y="3" width="10" height="109" rx="2.5"/>
+              <ellipse cx="319" cy="4" rx="16" ry="3.2"/><ellipse cx="680" cy="4" rx="16" ry="3.2"/>
+            </g>
+            <g fill="none">
+              <ellipse cx="500" cy="78" rx="375" ry="37" stroke="#25322b" stroke-width="8.2"/>
+              <ellipse cx="500" cy="75.7" rx="375" ry="37" stroke="url(#rack-steel)" stroke-width="5.2"/>
+              <ellipse cx="500" cy="73.6" rx="375" ry="37" stroke="#eff5ea" opacity=".8" stroke-width="1.2"/>
+              <path d="M125 84a375 37 0 0 1 750 0" stroke="#1e2823" stroke-width="7.5"/>
+              <path d="M125 78a375 37 0 0 1 750 0" stroke="#49554e" stroke-width="10.5"/>
+              <path d="M125 75.6a375 37 0 0 1 750 0" stroke="url(#rack-steel)" stroke-width="6.5"/>
+              <path d="M125 73.3a375 37 0 0 1 750 0" stroke="#f4f6ec" opacity=".91" stroke-width="1.45"/>
+            </g>
+          </svg>
+
+          <article class="rack-hanger" data-stock="ivory">
+            <svg class="rack-clamp" viewBox="0 0 240 96" aria-hidden="true" focusable="false"><use href="#rack-clamp-shape"/></svg>
+            <a class="rack-sheet" href="https://arxiv.org/abs/2605.19949" target="_blank" rel="noopener noreferrer" draggable="false">
+              <div class="rack-card-head"><span>3D reconstruction</span><span>2026</span></div>
+              <h3>AnyCity</h3>
+              <img src="assets/anycity-teaser.webp" alt="Sparse aerial views and the urban scenes reconstructed from them, with baseline comparisons." width="1600" height="516" loading="lazy" decoding="sync" draggable="false">
+              <p class="rack-full-title">Feed-Forward Gaussian Splatting from Sparse Aerial Views</p>
+              <span class="rack-id">arXiv 2605.19949 ↗</span>
+            </a>
+          </article>
+          <article class="rack-hanger" data-stock="celadon">
+            <svg class="rack-clamp" viewBox="0 0 240 96" aria-hidden="true" focusable="false"><use href="#rack-clamp-shape"/></svg>
+            <div class="rack-sheet">
+              <div class="rack-card-head"><span>World models</span><span>AAAI 2027</span></div>
+              <h3>Wander-VAG</h3>
+              <img src="assets/wandervag.webp" alt="Panoramic rollouts, depth maps and a 3D reconstruction alongside a comparison of video, action and geometry modeling approaches." width="1277" height="1021" loading="lazy" decoding="sync" draggable="false">
+              <p class="rack-full-title">Unified Video-Action-Geometry World Modeling for Causal Panoramic Exploration</p>
+            </div>
+          </article>
+          <article class="rack-hanger" data-stock="ivory">
+            <svg class="rack-clamp" viewBox="0 0 240 96" aria-hidden="true" focusable="false"><use href="#rack-clamp-shape"/></svg>
+            <div class="rack-sheet">
+              <div class="rack-card-head"><span>Embodied agents</span><span>2026</span></div>
+              <h3>VibeArena</h3>
+              <img src="assets/vibearena.webp" alt="Generated environments, articulated objects with accessible interiors and robots interacting with them." width="1600" height="735" loading="lazy" decoding="sync" draggable="false">
+              <p class="rack-full-title">Self-Evolving Executable Worlds for Embodied Agents</p>
+            </div>
+          </article>
+          <article class="rack-hanger" data-stock="celadon">
+            <svg class="rack-clamp" viewBox="0 0 240 96" aria-hidden="true" focusable="false"><use href="#rack-clamp-shape"/></svg>
+            <a class="rack-sheet" href="https://arxiv.org/abs/2604.10125" target="_blank" rel="noopener noreferrer" draggable="false">
+              <div class="rack-card-head"><span>Scene generation</span><span>2026</span></div>
+              <h3>PhyMix</h3>
+              <img src="assets/phymix-teaser.webp" alt="PhyMix paper overview showing the generation and physical evaluation of indoor scenes." width="1600" height="864" loading="lazy" decoding="sync" draggable="false">
+              <p class="rack-full-title">Towards Physically Consistent Single-Image 3D Indoor Scene Generation with Implicit–Explicit Optimization</p>
+              <span class="rack-id">arXiv 2604.10125 ↗</span>
+            </a>
+          </article>
+          <article class="rack-hanger" data-stock="manila">
+            <svg class="rack-clamp" viewBox="0 0 240 96" aria-hidden="true" focusable="false"><use href="#rack-clamp-shape"/></svg>
+            <a class="rack-sheet" href="https://arxiv.org/abs/2606.08440" target="_blank" rel="noopener noreferrer" draggable="false">
+              <div class="rack-card-head"><span>Robotic grasping</span><span>2026</span></div>
+              <h3>GraspFoM</h3>
+              <img src="assets/graspfom-teaser.webp" alt="Input scenes and GraspFoM grasp predictions across HOPE-Image, GraspClutter6D, MessyKitchens and Occluded-Objects." width="1600" height="768" loading="lazy" decoding="sync" draggable="false">
+              <p class="rack-full-title">Towards Reconstruction-Driven Robotic Grasping with 3D Foundation Priors</p>
+              <span class="rack-id">arXiv 2606.08440 ↗</span>
+            </a>
+          </article>
+        </div>
+        <span class="sr-only" data-paper-status role="status" aria-atomic="true"></span>
+      </section>
+    </div>
+  </main>
+  <footer><div class="wrap foot-inner"><a href="#profile" class="foot-name">Dongli Wu</a><p>Guangzhou, China</p><a class="text-link" href="#profile">Back to top</a></div></footer>
+</body>
+</html>
