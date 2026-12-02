@@ -15,6 +15,35 @@
   const W = 1000, H = 1120, TAU = 2 * Math.PI;
   const samples = 200;
   const cadence = 1.75;
+  const glyphSize = 64;
+  const characters = [...new Set(letters.flat())];
+  const characterIndex = new Map(characters.map((char, i) => [char, i]));
+  const glyphSheet = document.createElement("canvas");
+  const sprites = [];
+  function paintGlyphSheet() {
+    const cell = 96;
+    glyphSheet.width = characters.length * cell;
+    glyphSheet.height = 8 * cell;
+    const ink = glyphSheet.getContext("2d");
+    ink.textAlign = "center";
+    ink.textBaseline = "middle";
+    // Each row holds a font, weight of ink and window/background colour.
+    for (let row = 0; row < 8; row++) {
+      const fine = row & 2;
+      ink.font = (row & 1 ? "italic " : "") + glyphSize + "px " + (fine ? bookSerif : serif);
+      ink.fillStyle = row & 4 ? (fine ? "#dce4dc" : "#fff6da") : (fine ? "#31483c" : "#122b20");
+      sprites[row] = characters.map((char, i) => {
+        const x = (i + .5) * cell, y = (row + .5) * cell;
+        ink.fillText(char, x, y);
+        const m = ink.measureText(char);
+        const left = -Math.ceil(m.actualBoundingBoxLeft) - 2;
+        const top = -Math.ceil(m.actualBoundingBoxAscent) - 2;
+        return { x: x + left, y: y + top, left, top,
+          w: Math.ceil(m.actualBoundingBoxRight) + 2 - left,
+          h: Math.ceil(m.actualBoundingBoxDescent) + 2 - top };
+      });
+    }
+  }
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
   const wrap = i => (i % words.length + words.length) % words.length;
 
@@ -122,8 +151,7 @@
     ctx.setTransform(1,0,0,1,0,0);
     ctx.clearRect(0,0,width,height);
     ctx.setTransform(width/W,0,0,height/H,0,0);
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
+
 
     const swing = Math.sin(time*1.03);
     const moonX = 19*swing, moonY = 9*Math.sin(time*1.48);
@@ -165,9 +193,11 @@
       ctx.rotate(angle);
       ctx.transform(1,0,-.20*onPage,1-.27*onPage,0,0);
       ctx.globalAlpha = opacity;
-      ctx.font = (p.italic ? "italic " : "") + size.toFixed(1) + "px " + (p.fine ? bookSerif : serif);
-      ctx.fillStyle = p.light ? (p.fine ? "#dce4dc" : "#fff6da") : (p.fine ? "#31483c" : "#122b20");
-      ctx.fillText(token[p.char % token.length],0,0);
+      const row = Number(p.italic) + 2 * Number(p.fine) + 4 * Number(p.light);
+      const sprite = sprites[row][characterIndex.get(token[p.char % token.length])];
+      const scale = size / glyphSize;
+      ctx.drawImage(glyphSheet, sprite.x, sprite.y, sprite.w, sprite.h,
+        sprite.left * scale, sprite.top * scale, sprite.w * scale, sprite.h * scale);
       ctx.restore();
     }
   }
@@ -190,12 +220,10 @@
   function tick(now) {
     raf = 0;
     if (!canMove()) { previous = 0; return; }
-    if (!previous || now-previous >= 1000/32-1) {
-      time += previous ? Math.min(.08,(now-previous)/1000) : 0;
-      previous = now;
-      cue(wrap(Math.floor(time/cadence)));
-      draw();
-    }
+    time += previous ? Math.min(.08,(now-previous)/1000) : 0;
+    previous = now;
+    cue(wrap(Math.floor(time/cadence)));
+    draw();
     raf = requestAnimationFrame(tick);
   }
 
@@ -213,20 +241,18 @@
   window.typeStream = {
     setActive(on) { active = Boolean(on); sync(); }
   };
+  paintGlyphSheet();
   readRoutes();
   measure();
   if ("ResizeObserver" in window) new ResizeObserver(measure).observe(canvas);
   else window.addEventListener("resize", measure);
-  if ("MutationObserver" in window) {
-    new MutationObserver(() => { readRoutes(); measure(); sync(); }).observe(overlay, {
-      subtree: true, childList: true, attributes: true,
-      attributeFilter: ["d","viewBox","transform","textLength","startOffset","data-paper-start","data-paper-end"]
-    });
-  }
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(([entry]) => { visible=entry.isIntersecting; sync(); }).observe(canvas);
   }
   document.addEventListener("visibilitychange", sync);
   reduce.addEventListener("change", sync);
-  document.fonts?.ready.then(measure);
+  document.fonts?.ready.then(() => {
+    paintGlyphSheet();
+    measure();
+  });
 })();
