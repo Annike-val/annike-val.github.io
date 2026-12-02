@@ -21,6 +21,8 @@
 
     const board = root.querySelector(".dispatch-board");
     const slots = Array.from({ length: 4 }, () => board.appendChild(document.createElement("li")));
+    const storageKey = "dongli.activity.board.v1";
+    const byId = new Map(notes.map(note => [note.dataset.activityId, note]));
     let nextSlot = 0;
     const last = notes.length - 1;
     let current = 0, gesture = null, turn = null, recoil = null, lastDrag = null;
@@ -91,12 +93,11 @@
       return { x: m.m41, y: m.m42, turn: Math.atan2(m.b,m.a)*180/Math.PI, scale: Math.hypot(m.a,m.b) };
     }
 
-    function postSheet(note) {
-      const slot = slots[nextSlot];
-      nextSlot = (nextSlot + 1) % slots.length;
+    function postSheet(note, slot) {
       const previous = slot.lastElementChild;
       const sheet = document.createElement("div");
       sheet.className = "pinned-sheet";
+      sheet.dataset.activityId = note.dataset.activityId;
       const stock = note.querySelector(".dispatch-stock").cloneNode(true);
       stock.querySelector(".sheet-cue")?.remove();
       sheet.append(stock);
@@ -108,6 +109,34 @@
       slot.append(sheet);
       board.classList.add("has-sheets");
       return sheet;
+    }
+
+    function saveBoard() {
+      const state = {
+        current: notes[current].dataset.activityId,
+        nextSlot,
+        slots: slots.map(slot => Array.from(slot.children, sheet => sheet.dataset.activityId))
+      };
+      try { localStorage.setItem(storageKey, JSON.stringify(state)); }
+      catch { /* The board still works in memory when storage is unavailable. */ }
+    }
+
+    function restoreBoard() {
+      let state;
+      try { state = JSON.parse(localStorage.getItem(storageKey)); }
+      catch { return; }
+      if (!Array.isArray(state?.slots) || !Number.isInteger(state.nextSlot) ||
+          state.nextSlot < 0 || state.nextSlot >= slots.length) return;
+      slots.forEach((slot, index) => {
+        const ids = state.slots[index];
+        if (!Array.isArray(ids)) return;
+        for (const id of ids.slice(-2)) {
+          const note = byId.get(id);
+          if (note) postSheet(note, slot);
+        }
+      });
+      current = Math.max(0, notes.indexOf(byId.get(state.current)));
+      nextSlot = state.nextSlot;
     }
 
     function go(index, { pose = null } = {}) {
@@ -130,7 +159,9 @@
       setAvailable(from, false);
       announceCurrent();
       root.classList.add("is-turning");
-      const pinned = postSheet(from);
+      const pinned = postSheet(from, slots[nextSlot]);
+      nextSlot = (nextSlot + 1) % slots.length;
+      saveBoard();
       if (!animate()) { finishTurn(); return; }
 
       const target = pinned.parentElement.getBoundingClientRect();
@@ -205,20 +236,21 @@
       } else rest(g.note,g.pose);
     }
 
+    restoreBoard();
     notes.forEach((note,index) => {
       if (last > 0) {
         const cue = document.createElement("span");
         cue.className = "sheet-cue";
-        cue.textContent = index === last ? "Tap for latest" : "Tap for next";
+        cue.textContent = index === last ? "Tap to pin & restart" : "Tap to pin & draw";
         const arrow = document.createElement("b");
         arrow.setAttribute("aria-hidden", "true");
         arrow.textContent = "↗";
         cue.append(arrow);
         note.querySelector(".dispatch-stock").append(cue);
       }
-      note.hidden = index !== 0;
-      setAvailable(note,index === 0);
-      note.classList.toggle("is-current",index === 0);
+      note.hidden = index !== current;
+      setAvailable(note,index === current);
+      note.classList.toggle("is-current",index === current);
       note.addEventListener("pointerdown",event => pointerDown(event,note));
       note.addEventListener("pointermove",pointerMove);
       note.addEventListener("pointerup",event => pointerEnd(event,false));

@@ -33,6 +33,8 @@
   let idleTime = 0;
   let lastTick = 0;
   let inView = false;
+  let hoverSpeed = 1;
+  let orbitSpeed = 1;
   let drag = null;
   let suppressClickUntil = 0;
   const count = cards.length;
@@ -99,7 +101,8 @@
     const elapsed = lastTick ? Math.min(64, now - lastTick) : 0;
     lastTick = now;
     idleTime += elapsed;
-    position += elapsed / 18400;
+    orbitSpeed += (hoverSpeed - orbitSpeed) * (1 - Math.exp(-elapsed / 240));
+    position += elapsed * orbitSpeed / 18400;
     destination = Math.round(position);
     if (wrap(destination) !== active) describe(destination, false);
     layout();
@@ -218,6 +221,10 @@
   rack.dataset.enhanced = "";
   rack.setAttribute("aria-roledescription", "carousel");
   controls.hidden = false;
+  rack.addEventListener("pointerenter", event => {
+    if (event.pointerType === "mouse" || event.pointerType === "pen") hoverSpeed = .48;
+  });
+  rack.addEventListener("pointerleave", () => { hoverSpeed = 1; });
   rack.addEventListener("focusin", syncIdle);
   rack.addEventListener("focusout", () => queueMicrotask(syncIdle));
   document.addEventListener("visibilitychange", syncIdle);
