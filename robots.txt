@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://annike-val.github.io/sitemap.xml
