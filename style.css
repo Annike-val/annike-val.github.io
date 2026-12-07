@@ -192,7 +192,7 @@ html[data-motion="on"] #name .name-letter {
   line-height: 1.55;
   text-wrap: pretty;
 }
-.profile-copy p:last-child {
+.profile-copy .availability {
   margin-top: .82em;
   font-family: var(--serif);
   font-size: clamp(1.4rem, 1.18rem + .58vw, 1.75rem);
@@ -208,6 +208,21 @@ html[data-motion="on"] #name .name-letter {
   text-decoration-skip-ink: auto;
 }
 .profile-copy a:is(:hover, :focus-visible) { text-decoration-color: currentColor; text-decoration-thickness: .09em; }
+.profile-contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .35rem .75rem;
+  margin-top: 1rem;
+  font: 400 .96rem/1.5 var(--sans);
+}
+.profile-contact > span {
+  color: #536b57;
+  font: 500 .65rem/1.5 var(--mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.profile-contact a { overflow-wrap: anywhere; }
 .bio {
   clear: both;
   position: relative;

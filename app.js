@@ -9,8 +9,8 @@
   const lines = paper ? Array.from(paper.querySelectorAll('text')) : [];
   const cursor = paper?.querySelector('.typing-cursor');
   const characters = lines.map(line => Array.from(line.textContent));
-  let glyphs, typingTimer;
-  let paperVisible = !('IntersectionObserver' in window);
+  let glyphs, cursorPositions, typingTimer;
+  let typingRunning = false;
   let savedMotion = null;
   try { savedMotion = localStorage.getItem('dongli-motion'); } catch {}
   let motion = savedMotion === 'on' || (savedMotion !== 'off' && !preference.matches);
@@ -83,6 +83,16 @@
   }
 
   function prepareType() {
+    // Cache advances while the font is ready, avoiding SVG layout reads mid-stroke.
+    const measure = document.createElement('canvas').getContext('2d');
+    cursorPositions = lines.map((line, index) => {
+      measure.font = getComputedStyle(line).font;
+      const offsets = characters[index].map((_, count) =>
+        measure.measureText(characters[index].slice(0, count + 1).join('')).width);
+      const total = offsets[offsets.length - 1] || 1;
+      const length = line.hasAttribute('textLength') ? Number(line.getAttribute('textLength')) : total;
+      return [0, ...offsets.map(offset => offset * length / total)];
+    });
     glyphs = lines.map((line, index) => {
       const spans = characters[index].map(character => {
         const span = document.createElementNS('http://www.w3.org/2000/svg', 'tspan');
@@ -97,14 +107,15 @@
   function placeCursor(row, count) {
     if (!cursor) return;
     const line = lines[row];
-    const x = count ? line.getEndPositionOfChar(count - 1).x : Number(line.getAttribute('x'));
+    const x = Number(line.getAttribute('x')) + cursorPositions[row][count];
     cursor.setAttribute('x', x + 2);
     cursor.setAttribute('y', Number(line.getAttribute('y')) + 4);
   }
 
   function syncInk(active) {
     if (!lines.length) return;
-    if (!active || !paperVisible || !fontsReady) {
+    if (!active || !sceneVisible || !fontsReady) {
+      typingRunning = false;
       clearTimeout(typingTimer);
       restMechanism();
       typingTimer = undefined;
@@ -112,8 +123,9 @@
       cursor?.setAttribute('opacity', '0');
       return;
     }
-    if (typingTimer !== undefined) return;
+    if (typingRunning) return;
     if (!glyphs) prepareType();
+    typingRunning = true;
 
     function newSheet() {
       for (const row of glyphs) for (const letter of row) letter.setAttribute('opacity', '0');
@@ -176,14 +188,17 @@
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
         if (entry.target === scene) sceneVisible = entry.isIntersecting;
-        if (entry.target === paper) paperVisible = entry.isIntersecting;
       }
       sync();
-    });
+    }, { rootMargin: '120px 0px' });
     observer.observe(scene);
-    if (paper) observer.observe(paper);
   }
   document.fonts?.ready.then(() => { fontsReady = true; sync(); });
   document.addEventListener('visibilitychange', sync);
+  window.addEventListener('pagehide', () => {
+    syncInk(false);
+    stream?.setActive(false);
+  });
+  window.addEventListener('pageshow', sync);
   applyMotion();
 })();
