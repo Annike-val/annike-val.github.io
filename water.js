@@ -226,7 +226,15 @@
    shape.width=cols;shape.height=rows;
    ctx.fillStyle='black';ctx.fillRect(0,0,cols,rows);
    ctx.scale(cols/w,cols/w);
+   // Invert the water matte before drawing the land on top. A white
+   // difference fill also works on browsers without 2D canvas filters.
    ctx.fillStyle='white';
+   if(maskImage){
+     const height=w*(mode.matches?1.18:.415);
+     ctx.drawImage(maskImage,0,centre,w,height);
+     ctx.save();ctx.globalCompositeOperation='difference';
+     ctx.fillRect(0,centre,w,height);ctx.restore();
+   }
    const fill=(x,y,width,height,radii)=>{
      ctx.beginPath();ctx.roundRect(x,y,width,height,radii);ctx.fill();
    };
@@ -245,12 +253,6 @@
    const foot=document.querySelector('footer').getBoundingClientRect();
    fill(foot.x,scrollY+foot.y,foot.width,foot.height,0);
 
-   // Use the camera's water-only matte for the arch piers and ladder.
-   if(maskImage){
-     ctx.save();ctx.filter='invert(1)';
-     ctx.drawImage(maskImage,0,centre,w,mode.matches?w*1.18:w*.415);
-     ctx.restore();
-   }
    shorePixels=ctx.getImageData(0,0,cols,rows).data;
    setupTexture(coast,5,false);
    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,shape);
@@ -287,7 +289,43 @@
        lift:Math.min(70,w*.067)*Math.pow((at-clock)/.55,2),size:2.4+Math.random()*5.4});
    }
  }
+ // Use the same shoreline for the pointer, the floating boat and the wave solver.
+ let boat,mouse,loadingBoat=false;
+ const blocked='header,footer,a,button,dialog,.intro,.local-time,.profile-copy,.stops,.pub-head,.editions';
+ function leavePool(){
+   mouse=null;
+   boat?.hide();
+ }
+ function followMouse(target,down=false){
+   if(!mouse||!ready||document.hidden){boat?.hide();return;}
+   const {x,y}=mouse;
+   const el=target||document.elementFromPoint(x,y);
+   const depth=(y+scrollY-centre)/w-(mode.matches ? .169 : 0);
+   if(!el||el.closest(blocked)||depth<.065||!waterAt(x*cols/w,(y+scrollY)*cols/w)){
+     boat?.hide();return;
+   }
+   if(!boat){
+     if(!loadingBoat){
+       loadingBoat=true;
+       import('./duck.js').then(({createDuck})=>{
+         boat=createDuck();
+         followMouse();
+       }).catch(error=>console.warn('Duck boat unavailable',error));
+     }
+     return;
+   }
+   boat.move(x,y,Math.min(1,(depth-.065)/.35),down,moving());
+ }
+ function sternWave(x,y,speed){
+   if(!enabled)return;
+   const p={x:x*cols/w,y:(y+scrollY)*cols/w};
+   if(waterAt(p.x,p.y))push(p,p,.14+speed*.26,2.1+speed*.45);
+ }
  function interact(e){
+   if(e.pointerType==='mouse'){
+     mouse={x:e.clientX,y:e.clientY};
+     followMouse(e.target,e.type==='pointerdown');
+   }else if(mouse)leavePool();
    if(!ready||!enabled||!moving())return;
    const down=e.type==='pointerdown';
    const p={x:e.clientX*cols/w,y:(e.clientY+scrollY)*cols/w,time:e.timeStamp,pressed:e.buttons!==0};
@@ -401,6 +439,7 @@
    if(!dirty&&now-last<31)return;
    const delta=last?Math.min(.065,(now-last)/1000):0;
    if(moving())clock+=delta;
+   boat?.frame(now,moving(),sternWave);
    stepWater(delta);
    last=now; dirty=false;
    gl.uniform4f(U.frame,w,h,scrollY,centre);
@@ -423,11 +462,12 @@
    bottom=Math.min(lens[3]-.08,centre/w);
    gl.uniform1f(U.endLine,bottom);
    if(ready)rebuildCoast();
+   followMouse();
    refresh();
  }
  async function load(){
    const ticket=++serial;
-   ready=false;canvas.style.visibility='hidden';root.classList.remove('water-ready');
+   boat?.hide();ready=false;canvas.style.visibility='hidden';root.classList.remove('water-ready');
    const size=mode.matches?'phone':'wide';
    const urls=['glass-','mirror-','mask-'].map(x=>x+size).concat('basin','steps');
    const sources=await Promise.all(urls.map(async x=>{
@@ -447,11 +487,19 @@
  }
  function init(){load().catch(()=>{canvas.style.visibility='hidden';});}
  mode.addEventListener('change',init);
- addEventListener('resize',resize);addEventListener('scroll',refresh,{passive:true});
+ addEventListener('resize',resize);
+ addEventListener('scroll',()=>{followMouse();refresh();},{passive:true});
+ root.addEventListener('pointerleave',leavePool);
+ addEventListener('blur',leavePool);
+ addEventListener('pointercancel',leavePool);
+ addEventListener('pointerout',e=>{if(!e.relatedTarget)leavePool();});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)leavePool();});
+ document.addEventListener('keydown',leavePool);
+ document.addEventListener('toggle',()=>followMouse(),true);
  addEventListener('pointerdown',interact,{passive:true});addEventListener('pointermove',interact,{passive:true});
  document.addEventListener('visibilitychange',refresh);
  new MutationObserver(refresh).observe(root,{attributes:true,attributeFilter:['data-motion']});
- canvas.addEventListener('webglcontextlost',()=>{ready=false;canvas.style.visibility='hidden';root.classList.remove('water-ready');});
+ canvas.addEventListener('webglcontextlost',()=>{leavePool();ready=false;canvas.style.visibility='hidden';root.classList.remove('water-ready');});
  new ResizeObserver(()=>{if(ready)rebuildCoast()}).observe(document.body);
  init();
 })();

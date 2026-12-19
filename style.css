@@ -192,3 +192,15 @@ html.stirring{cursor:grabbing}
  .lifebuoy{width:42vw}
  #papers h2{font-size:clamp(30px,9vw,52px)}
 }
+
+/* Keep the boat on the water layer, beneath the tiled shores and links. */
+#duck-boat {
+  position:fixed;
+  top:0;
+  left:0;
+  height:auto;
+  z-index:-1;
+  pointer-events:none;
+  will-change:transform;
+}
+html.duck-cursor, html.duck-cursor body {cursor:none}
