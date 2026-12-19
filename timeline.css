@@ -1,0 +1,33 @@
+.activity {
+  position: relative;
+  display: grid;
+  grid-template-columns: 37% 63%;
+  grid-template-rows: auto auto;
+  align-content: center;
+  padding-block: clamp(1rem,2vw,2rem);
+  isolation: isolate;
+}
+#activity h2 { font: 400 clamp(2.6rem,4.25vw,4.6rem)/1 var(--serif); text-transform:none; letter-spacing:-.03em; margin:0 0 clamp(1.2rem,2vw,2.35rem); }
+#activity h2 em { font-style:italic; text-decoration:none; }
+.stops {list-style:none; margin:0; padding:0 0 0 5px; align-self:start;}
+.stops button { background:none; text-align:left; border:0; width:100%; padding:0 0 clamp(16px,1.55vw,25px) 1.5rem; display:grid; justify-items:start; position:relative; }
+.stops li:last-child button {padding-bottom:0}
+.stops button::before {content:"";position:absolute;left:0;top:var(--y);width:1px;height:100%;background:#5c796d66;}
+.stops li:last-child button::before {display:none}
+
+.stops li:nth-child(3) button::before {height:calc(100% - 1.35rem)}
+.stops button {--y:clamp(11px,1.02vw,16px)}
+.stops button:has(time),.stops button:has(small) {--y:calc(clamp(11px,1.02vw,16px) + 1.35rem)}
+.stops button::after { content:""; position:absolute; width:7px; height:7px; border-radius:50%; top:var(--y);left:.5px;transform:translate(-50%,-50%); background:#e6efe0; border:1px solid #51685b; transition:all .24s; }
+.stops button:hover::after {background:#709781}
+.stops button[aria-pressed=true]::after {background:#135544;border-color:#135544;box-shadow:0 0 0 3px #e8f0e0,0 0 0 4px #59806b;}
+.stops time,.stops small {font: 500 .67rem/1 var(--mono); color:#406454; text-transform:uppercase; letter-spacing:.12em; height:1.35rem;}
+.stops strong {font:400 clamp(1.4rem,1.95vw,2rem)/1.06 var(--serif); letter-spacing:-.012em;}
+.stops span {font-size:clamp(.84rem,1.04vw,1.05rem); color:#365044;line-height:1.4;margin-top:4px;}
+.stops button[aria-pressed=true] strong {color:#005a41}
+@media(max-width:710px){
+ .activity {display:flex; flex-direction:column; padding-block:.4rem}
+ #activity h2 {font-size:2.55rem; margin-bottom:0}
+ .stops {order:2;margin:.8rem 0 0}
+ .stops button {padding-left:1.2rem;padding-bottom:14px;}
+}

@@ -1,0 +1,31 @@
+/* Sign lettering is separate from the display face used for the name. */
+#about-title,#activity h2,#papers h2{
+ font:500 clamp(35px,4.05vw,77px)/1.075 var(--sans);letter-spacing:-.057em;color:#103f42;
+}
+.stops strong,.paper-index button span,.paper-index button[aria-selected=true] span{
+ font:500 clamp(20px,1.85vw,38px)/1.22 var(--sans);
+ letter-spacing:-.036em;color:#133e3e
+}
+.stops span{letter-spacing:-.01em}
+.stops small,.stops time,.paper-index small,.credit,.profile-contact span{font-weight:500;letter-spacing:.085em}
+.stops button{--y:clamp(12px,1.14vw,23px)}
+.stops button:has(time),.stops button:has(small){--y:calc(clamp(12px,1.14vw,23px) + 1.35rem)}
+.stops button[aria-pressed=true] strong,.paper-index button[aria-selected=true] span{color:#02786d}
+.paper-index button{min-height:clamp(65px,5.65vw,110px);gap:1.2vw}
+.paper-index button span{flex:none}
+.paper-index button small:last-child{margin-left:auto;text-align:right;max-width:43%;text-wrap:balance;line-height:1.45}
+.paper-index button[aria-selected=true]{border-color:#188379}
+.figures p{font:500 clamp(19px,1.75vw,35px)/1.31 var(--sans);letter-spacing:-.029em}
+.credit{font-size:clamp(10px,.84vw,15px)}
+@media(max-width:950px){
+ .paper-index button span{font-size:18px}
+ .paper-index button small{font-size:9.5px;letter-spacing:.025em}
+}
+@media(max-width:710px){
+ #activity h2,#papers h2{font-size:clamp(24px,7.3vw,45px)}
+ .paper-index button{gap:13px;min-height:54px}
+ .paper-index button span{font-size:19px}
+ .credit{font-size:10px;line-height:1.5}
+ .stops strong{font-size:19px}
+ .stops span{font-size:14px}
+}
